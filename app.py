@@ -23,8 +23,15 @@ def callback():
 
 @handler.add(MessageEvent, message=TextMessage)
 def handle_message(event):
-    message = TextSendMessage(text=event.message.text)
+    # 先取出文字，加上自訂回覆
+    reply_text = event.message.text + ", OK."
+
+    # 建立 TextSendMessage
+    message = TextSendMessage(text=reply_text)
+
+    # 回覆訊息
     line_bot_api.reply_message(event.reply_token, message)
+
 
 import os
 if __name__ == "__main__":
